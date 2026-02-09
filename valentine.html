@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Will You Be My Valentine? 💕🩷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Playfair+Display:wght@400;500;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary: #ff85b3;
+    --accent: #ff4d94;
+    --accent-dark: #e0357e;
+    --dark: #3d1e2f;
+    --glass: rgba(255, 251, 254, 0.88);
+    --glow: rgba(255, 105, 180, 0.40);
+    --text-shadow: 0 4px 18px rgba(255,105,180,0.45);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(145deg, #fff8fb 0%, #ffe9f4 45%, #ffd4eb 85%, #ffadd6 100%);
+    color: var(--dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 15px;
+}
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(255,182,193,0.14) 0%, transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(255,182,193,0.11) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(255,240,247,0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: -3;
+    animation: gentlePulse 24s ease-in-out infinite alternate;
+}
+@keyframes gentlePulse {
+    0% { opacity: 0.7; transform: scale(1); }
+    100% { opacity: 0.92; transform: scale(1.04); }
+}
+.sparkles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+.sparkle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(255,255,255,0.9), 0 0 24px var(--primary);
+    opacity: 0;
+    animation: twinkle linear infinite;
+}
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5) translateY(0); }
+    50% { opacity: 0.9; transform: scale(1.3) translateY(-120vh); }
+}
+body::before {
+    content: '💗 🌸 🎀 🩰 💖 ✨ 🌷 🦢 💕 🌹 💞 🩷 💞';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    font-size: 2.4rem;
+    opacity: 0.06;
+    line-height: 2.5;
+    z-index: -2;
+    animation: drift 220s linear infinite;
+}
+@keyframes drift {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-220vh) rotate(1800deg); }
+}
+.container {
+    max-width: 800px;
+    text-align: center;
+    background: var(--glass);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border-radius: 48px;
+    padding: 85px 60px;
+    box-shadow: 0 30px 110px var(--glow), inset 0 0 60px rgba(255,255,255,0.7);
+    border: 1px solid rgba(255,255,255,0.8);
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: entrance 1.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.4s;
+    overflow: hidden;
+}
+@keyframes entrance {
+    to { opacity: 1; transform: translateY(0); }
+}
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 6.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ff4d94, #ff85b3, #ffadd6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1.5rem;
+    text-shadow: var(--text-shadow);
+    letter-spacing: 2px;
+}
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.38rem;
+    font-weight: 400;
+    line-height: 2.1;
+    margin: 0 auto 3.5rem;
+    max-width: 92%;
+    opacity: 0;
+    animation: fadeInText 2.2s ease-out forwards 1s;
+}
+.question {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.6rem;
+    font-weight: 600;
+    color: var(--dark);
+    margin: 2.8rem 0 4.2rem;
+    letter-spacing: 1.5px;
+    opacity: 0;
+    animation: fadeInText 2.4s ease-out forwards 1.4s;
+}
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    margin: 4.5rem 0;
+    opacity: 0;
+    animation: fadeInText 2.6s ease-out forwards 1.8s;
+}
+button {
+    padding: 24px 100px;
+    font-size: 2rem;
+    border: none;
+    border-radius: 90px;
+    cursor: pointer;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-weight: 500;
+    letter-spacing: 0.8px;
+}
+#yesBtn {
+    background: linear-gradient(135deg, #ff4d94, #ff85b3, #ffadd6);
+    color: white;
+    box-shadow: 0 18px 50px rgba(255,77,148,0.7);
+}
+#yesBtn:hover {
+    transform: translateY(-8px) scale(1.15);
+    box-shadow: 0 28px 80px rgba(255,77,148,1);
+}
+#noBtn {
+    background: linear-gradient(145deg, #f5f5f5, #e5e5e5);
+    color: var(--dark);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.1);
+}
+#noBtn:active {
+    animation: shake 0.4s;
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+.cute-decor {
+    position: absolute;
+    height: auto;
+    opacity: 0.88;
+    pointer-events: none;
+    z-index: 0;
+    transition: all 0.8s ease;
+}
+.cute-decor:hover {
+    transform: scale(1.15) rotate(6deg);
+    opacity: 1;
+    filter: drop-shadow(0 12px 24px rgba(255,105,180,0.55));
+}
+/* Rose Bouquet instances */
+#rose1 { top: -70px; left: -50px; width: 220px; }
+#rose2 { top: -40px; right: -60px; width: 180px; transform: rotate(-12deg); }
+#rose3 { bottom: -80px; left: 40%; width: 160px; transform: rotate(8deg); }
+/* Sparkle Heart instances */
+#heart1 { bottom: -60px; right: -40px; width: 190px; }
+#heart2 { top: 20%; left: -30px; width: 150px; transform: rotate(15deg); }
+#heart3 { bottom: 10%; right: 15%; width: 170px; opacity: 0.95; }
+/* Teddy Heart instances */
+#teddy1 { bottom: -90px; left: -30px; width: 210px; }
+#teddy2 { top: -50px; right: 10%; width: 140px; transform: rotate(-10deg); }
+#teddy3 { top: 15%; right: -40px; width: 180px; opacity: 0.9; }
+.gif-container {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 2;
+}
+.gif-welcome {
+    top: 10%;
+    opacity: 0;
+    animation: fadeInGif 3s ease-out forwards 1.4s;
+}
+#spongebob-plead {
+    bottom: 170px;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+.gif-container img {
+    width: 145px;
+    height: auto;
+    border-radius: 28px;
+    box-shadow: 0 12px 45px rgba(255,105,180,0.5);
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(6px);
+}
+#response {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.4rem;
+    color: var(--accent);
+    margin-top: 4rem;
+    min-height: 5rem;
+    opacity: 0;
+    transition: all 1.5s ease;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-shadow: 0 4px 18px rgba(255,77,148,0.4);
+}
+.heart-burst {
+    position: absolute;
+    font-size: 2.8rem;
+    opacity: 0;
+    pointer-events: none;
+    animation: burst 2.5s ease-out forwards;
+}
+@keyframes burst {
+    0% { opacity: 0; transform: scale(0.2) translateY(0); }
+    30% { opacity: 1; transform: scale(1.4) translateY(-40px); }
+    100% { opacity: 0; transform: scale(0.8) translateY(-120px); }
+}
+@keyframes fadeInText {
+    to { opacity: 1; }
+}
+@keyframes fadeInGif {
+    to { opacity: 0.95; }
+}
+/* Name overlay */
+#nameOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 182, 193, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+}
+#nameModal {
+    background: white;
+    padding: 50px 40px;
+    border-radius: 36px;
+    text-align: center;
+    max-width: 420px;
+    box-shadow: 0 20px 70px rgba(255, 105, 180, 0.4);
+    border: 2px solid var(--primary);
+}
+#nameModal h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.2rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+}
+#nameInput {
+    padding: 14px 24px;
+    font-size: 1.4rem;
+    border-radius: 30px;
+    border: 2px solid var(--primary);
+    width: 100%;
+    max-width: 320px;
+    margin: 20px 0 12px;
+    font-family: 'Roboto', sans-serif;
+}
+#submitName {
+    padding: 16px 60px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+#submitName:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 30px rgba(255, 77, 148, 0.5);
+}
+#errorMessage {
+    color: var(--accent-dark);
+    font-size: 1.2rem;
+    margin-top: 16px;
+    min-height: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+@media (max-width: 768px) {
+    h1 { font-size: 4.8rem; }
+    .subtitle { font-size: 1.18rem; line-height: 1.95; }
+    .question { font-size: 3rem; }
+    .buttons { flex-direction: column; gap: 40px; }
+    button { padding: 22px 90px; font-size: 1.8rem; }
+    .cute-decor { width: 140px; }
+    #rose1, #rose2, #rose3 { width: 160px; }
+    #heart1, #heart2, #heart3 { width: 130px; }
+    #teddy1, #teddy2, #teddy3 { width: 150px; }
+    #nameModal { padding: 40px 30px; }
+    #nameModal h2 { font-size: 2.8rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="nameOverlay">
+    <div id="nameModal">
+        <h2>Helloooo Mylove, Please enter your name hehe🩷</h2>
+        <input type="text" id="nameInput" placeholder="Your name..." autocomplete="off">
+        <button id="submitName">Continue 💕</button>
+        <div id="errorMessage"></div>
+    </div>
+</div>
+
+<div class="sparkles" id="sparkles"></div>
+<div class="confetti" id="confetti"></div>
+
+<div class="container" id="mainContent" style="display: none;">
+    <h1 id="greeting">Helloo Myloveee 💕🩷</h1>
+    <p class="subtitle">
+        You might not believe me when I say u're a cutie potato and pretty,
+        but the way you smile, laugh, and exist so naturally makes it impossible
+        not to see how truly gorgeous you are.
+    </p>
+    <div class="question" id="question">Will you be my Valentine? 🌸✨💗</div>
+    <div class="buttons">
+        <button id="yesBtn">Yes! Of course 💖</button>
+        <button id="noBtn">No 😢</button>
+    </div>
+    <div class="gif-container gif-welcome">
+        <img src="https://media.tenor.com/0j6G8Z5wL0IAAAAM/heart-love.gif" alt="Gentle animated heart">
+    </div>
+    <div class="gif-container" id="spongebob-plead">
+        <img src="https://media.tenor.com/Vv6tRQ5LrwQAAAAM/spongebob-squarepants-begging.gif" alt="SpongeBob begging pretty please">
+    </div>
+    <p id="response"></p>
+</div>
+
+<!-- Multiplied Decorations -->
+<img src="rose-bouquet.png" alt="Rose Bouquet" class="cute-decor" id="rose1">
+<img src="rose-bouquet.png" alt="Rose Bouquet" class="cute-decor" id="rose2">
+<img src="rose-bouquet.png" alt="Rose Bouquet" class="cute-decor" id="rose3">
+
+<img src="sparkle-heart.png" alt="Sparkling Heart" class="cute-decor" id="heart1">
+<img src="sparkle-heart.png" alt="Sparkling Heart" class="cute-decor" id="heart2">
+<img src="sparkle-heart.png" alt="Sparkling Heart" class="cute-decor" id="heart3">
+
+<img src="teddy-heart.png" alt="Teddy Bear with Heart" class="cute-decor" id="teddy1">
+<img src="teddy-heart.png" alt="Teddy Bear with Heart" class="cute-decor" id="teddy2">
+<img src="teddy-heart.png" alt="Teddy Bear with Heart" class="cute-decor" id="teddy3">
+
+<script>
+// Name restriction logic
+const nameOverlay = document.getElementById('nameOverlay');
+const nameInput = document.getElementById('nameInput');
+const submitName = document.getElementById('submitName');
+const errorMessage = document.getElementById('errorMessage');
+const mainContent = document.getElementById('mainContent');
+const greeting = document.getElementById('greeting');
+const question = document.getElementById('question');
+const response = document.getElementById('response');
+
+const correctName = "louise";
+
+const checkName = () => {
+    const entered = nameInput.value.trim().toLowerCase();
+    if (entered === correctName) {
+        greeting.innerHTML = `Helloo Myloveee 💕🩷`;
+        question.innerHTML = `Will you be my Valentine? 🌸✨💗`;
+        mainContent.style.display = 'block';
+        nameOverlay.style.display = 'none';
+        setTimeout(() => mainContent.style.opacity = '1', 100);
+    } else {
+        errorMessage.textContent = "Hmm... only my baby can continue!! Please try again.";
+        errorMessage.style.opacity = '1';
+        nameInput.value = '';
+        nameInput.focus();
+    }
+};
+
+submitName.addEventListener('click', checkName);
+
+nameInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+        checkName();
+    }
+});
+
+setTimeout(() => nameInput.focus(), 400);
+
+const sparklesContainer = document.getElementById('sparkles');
+for (let i = 0; i < 30; i++) {
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+    sparkle.style.left = Math.random() * 100 + 'vw';
+    sparkle.style.top = Math.random() * 100 + 'vh';
+    sparkle.style.animationDelay = Math.random() * 8 + 's';
+    sparkle.style.animationDuration = (Math.random() * 12 + 10) + 's';
+    sparklesContainer.appendChild(sparkle);
+}
+
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const confettiContainer = document.getElementById('confetti');
+const spongebobPlead = document.getElementById('spongebob-plead');
+
+const noPhrases = [
+    "Wait... really? 🥺💔",
+    "Are you teasing me? 😭",
+    "Please reconsider... 🩷",
+    "My heart is shaking...",
+    "One more try? 🌹",
+    "Pretty please with hearts on top? 🎀",
+    "You're too cute to say no... right? 😢"
+];
+
+let noCount = 0;
+
+noBtn.addEventListener('mouseover', () => {
+    if (noCount < noPhrases.length) {
+        noBtn.textContent = noPhrases[noCount];
+        noCount++;
+        yesBtn.style.padding = `${24 + noCount * 14}px ${100 + noCount * 25}px`;
+        yesBtn.style.fontSize = `${2 + noCount * 0.35}rem`;
+    }
+    const x = Math.random() * 280 - 140;
+    const y = Math.random() * 160 - 80;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    if (spongebobPlead) spongebobPlead.style.opacity = '1';
+});
+
+noBtn.addEventListener('mouseout', () => {
+    if (spongebobPlead) spongebobPlead.style.opacity = '0';
+});
+
+noBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    noBtn.style.transform = 'scale(0.8)';
+    setTimeout(() => { noBtn.style.transform = 'scale(1)'; }, 220);
+});
+
+yesBtn.addEventListener('click', () => {
+    const messages = [
+        "Yay! I'm the happiest person alive right now! 💞 I love you endlessly, mylovee 🩷",
+        "Yes!! My heart just exploded into a million pink hearts 🎀 Thank you for being mine 🌸"
+    ];
+    response.textContent = messages[Math.floor(Math.random() * messages.length)];
+    response.style.opacity = '1';
+
+    for (let i = 0; i < 12; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart-burst');
+        heart.textContent = '💗';
+        heart.style.left = Math.random() * 100 + '%';
+        heart.style.top = Math.random() * 100 + '%';
+        heart.style.animationDelay = Math.random() * 0.8 + 's';
+        response.parentElement.appendChild(heart);
+        setTimeout(() => heart.remove(), 3000);
+    }
+
+    yesBtn.style.transform = 'translateY(-10px) scale(1.4)';
+    noBtn.style.display = 'none';
+
+    for (let i = 0; i < 110; i++) {
+        const piece = document.createElement('div');
+        piece.classList.add('confetti-piece');
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.background = ['#ff4d94','#ff85b3','#fff0f7','#ffd1e8','#ff9ec1'][Math.floor(Math.random()*5)];
+        piece.style.animationDuration = (Math.random() * 4 + 2.5) + 's';
+        piece.style.animationDelay = Math.random() * 0.7 + 's';
+        confettiContainer.appendChild(piece);
+        setTimeout(() => piece.remove(), 7000);
+    }
+});
+</script>
+</body>
+</html>
